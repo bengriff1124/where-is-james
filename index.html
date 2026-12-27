@@ -123,7 +123,7 @@ const move=v=>{ // travel to v (true = Cam's)
 // One shared record says where James is; every open phone checks it every few seconds.
 // The part of the link after # is the secret code; without it the page knows nothing.
 // James is see-through whenever we can't be sure the spot is current.
-const PROJECT='https://PROJECT-REF.supabase.co',KEY='PUBLISHABLE-KEY'; // James's own Supabase project
+const PROJECT='https://hkdbocwexoonexzfwrce.supabase.co',KEY='sb_publishable_6tuLT4rm5plNKmuWt0VmCg_9-KA69Kn'; // James's own Supabase project
 const API=PROJECT+'/rest/v1/rpc/';
 let code=location.hash.slice(1);
 try{if(code)localStorage.setItem('james-code',code);else code=localStorage.getItem('james-code')||''}catch{}
