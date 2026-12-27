@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Where is James</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#2b2350}
+#sw{position:fixed;inset:0;width:100%;height:100%;padding:0;border:0;background:none;container-type:size;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;outline:0}
+.in{position:absolute;inset:0;display:flex;flex-direction:column-reverse;
+ --h:min(28cqh,74cqw);--t:min(10.5cqh,24cqw);--g:3cqh;--y:calc(var(--g) + var(--h) + var(--t)*.95);--l:calc(100cqh - var(--y) - var(--h) - 2.2*var(--g));--go:calc(var(--l) - var(--t))}
+.in{isolation:isolate;background:#ffc021;transition:background .5s}.in.on{background:#22b8c9}
+.side{position:relative;flex:1}
+.ray{position:absolute;z-index:-1;width:300cqmax;height:300cqmax;left:50%;top:calc(100% - var(--g) - var(--h)/2);margin:-150cqmax;background:repeating-conic-gradient(#fff5 0 12deg,#fff0 12deg 24deg);animation:spin 50s linear infinite;transition:opacity .5s}
+.b .ray{top:calc(var(--g) + var(--h)/2)}
+.off .ray{opacity:0}
+.house{position:absolute;width:var(--h);height:var(--h);left:calc(50% - var(--h)/2);bottom:var(--g);overflow:visible;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.6,.5,1) .3s,opacity .5s}
+.b .house{bottom:auto;top:var(--g);transform-origin:50% 0}
+.off .house{transform:scale(.58);opacity:.55;transition-delay:0s}
+.track{position:absolute;width:var(--t);height:var(--l);left:calc(50% - var(--t)/2);top:var(--y);border-radius:999px;background:#fff;border:calc(var(--t)*.07) solid #2b2350;box-shadow:inset 0 calc(var(--t)*.1) 0 #d9d3ea}
+#sw:focus-visible .track{outline:4px solid #fff;outline-offset:4px}
+.knob{position:absolute;width:var(--t);height:var(--t);left:calc(50% - var(--t)/2);top:var(--y);transform:translateY(var(--go));transition:transform .9s cubic-bezier(.5,-.25,.4,1.2)}
+.on .knob{transform:none}
+.disc{position:absolute;inset:14%;border-radius:50%;background:#ff4d3d;border:calc(var(--t)*.06) solid #2b2350;box-shadow:inset 0 calc(var(--t)*-.09) 0 #c92f2a}
+.boy{position:absolute;width:150%;left:-25%;bottom:22%;overflow:visible;transform-origin:50% 60%}
+@container (orientation:landscape){
+ .in{flex-direction:row;--h:min(70cqh,29cqw);--t:min(28cqh,12cqw);--g:3cqw;--l:calc(100cqw - 2*var(--h) - 4*var(--g))}
+ .house,.b .house{top:calc(50% - var(--h)/2);bottom:auto;left:var(--g)}
+ .house{transform-origin:0 85%}.b .house{left:auto;right:var(--g);transform-origin:100% 85%}
+ .boy{width:190%;left:-45%}
+ .ray,.b .ray{top:50%;left:calc(var(--g) + var(--h)/2)}
+ .b .ray{left:calc(100% - var(--g) - var(--h)/2)}
+ .track{width:var(--l);height:var(--t);left:calc(50% - var(--l)/2);top:calc(50% - var(--t)/2 + var(--h)*.2)}
+ .knob{left:calc(50% - var(--l)/2);top:calc(50% - var(--t)/2 + var(--h)*.2)}
+ .knob{transform:none}.on .knob{transform:translateX(var(--go))}
+}
+.win{fill:#ffe45c;transition:fill .5s}.off .win{fill:#54618f}
+.off .wall{filter:brightness(.72)}
+.side:not(.off) .wob{animation:wob .7s ease-in-out infinite alternate;transform-origin:100px 196px}
+.hand{transform-origin:188px 146px}
+.side:not(.off) .hand{animation:wave .25s ease-in-out infinite alternate}
+.side:not(.off) .cam{animation:camhop .35s ease-out infinite alternate}
+/* boy */
+.leg,.arm{transform-box:fill-box;transform-origin:50% 8%}
+.boy{animation:idle 1s ease-in-out infinite alternate}
+.go .leg{animation:kick .13s linear infinite alternate}.go .r{animation-direction:alternate-reverse}
+.go .arm{animation:flail .11s linear infinite alternate}
+.go.m0 .boy{animation:jig .15s linear infinite alternate}
+.go.m1 .boy{animation:roll .9s ease-in-out}
+.go.m2 .boy{animation:hop .3s ease-out infinite alternate}
+.ooh,.go .grin{opacity:0}.go .ooh{opacity:1}
+.puff{position:absolute;width:55%;height:55%;border-radius:50%;background:#b9d64a;opacity:0;left:22%;top:20%;box-shadow:calc(var(--t)*.3) calc(var(--t)*.1) 0 calc(var(--t)*-.06) #a3c238,calc(var(--t)*-.28) calc(var(--t)*.12) 0 calc(var(--t)*-.1) #cfe56f}
+.go .puff{animation:puff .9s ease-out}
+.knob{opacity:1}.unsure .knob{opacity:.35}.nope .track{animation:nope .4s}
+@keyframes nope{25%{translate:-10px}50%{translate:10px}75%{translate:-6px}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes wob{from{transform:rotate(-2deg) scaleY(.98)}to{transform:rotate(2deg) scaleY(1.03)}}
+@keyframes wave{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+@keyframes camhop{to{transform:translateY(-9px)}}
+@keyframes idle{from{transform:scale(1.02,.97)}to{transform:scale(.99,1.02)}}
+@keyframes kick{from{transform:rotate(-50deg)}to{transform:rotate(50deg)}}
+@keyframes flail{from{transform:rotate(-150deg)}to{transform:rotate(-100deg)}}
+@keyframes jig{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(-5%)}}
+@keyframes roll{to{transform:rotate(3turn)}}
+@keyframes hop{to{transform:translateY(-32%) scale(.93,1.1)}}
+@keyframes puff{0%{opacity:0;transform:scale(.2)}25%{opacity:.95}100%{opacity:0;transform:scale(2)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head><body>
+<button id="sw" type="button" role="switch" aria-checked="false" aria-label="James is at his house. Switch on for Cam's house.">
+<span class="in unsure" id="in" aria-hidden="true">
+<span class="side a"><i class="ray"></i><svg class="house" viewBox="0 0 200 200"><g class="wob" stroke="#2b2350" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <g class="wall"><path d="M36 50V-2H60V50Z" fill="#c8573f"/><path d="M33 -2H63" stroke-width="10"/></g>
+ <g class="wall"><path d="M30 82H170V196H30Z" fill="#3fbf5f"/><path d="M33 104H167V122H33ZM33 140H167V158H33ZM33 176H167V193H33Z" fill="#fff" stroke="none"/><path d="M152 84H168V194H152Z" fill="#2b235033" stroke="none"/>
+ <path d="M8 96C2 58 32 16 74 14C82 2 112 0 122 12C166 12 198 56 192 96C182 104 172 96 168 86C160 104 144 104 136 88C126 106 108 106 100 90C90 106 72 104 66 88C56 104 40 104 34 88C28 100 14 104 8 96Z" fill="#7a4522"/>
+ <path d="M38 62Q50 36 78 32M96 30Q124 28 140 44M154 54Q166 64 170 76" fill="none" stroke="#a9693a"/></g>
+ <g data-face></g></g></svg></span>
+<span class="side b off"><i class="ray"></i><svg class="house" viewBox="0 0 200 200"><g class="wob" stroke="#2b2350" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <g class="wall"><path d="M36 50V2H60V50Z" fill="#c8573f"/><path d="M33 2H63" stroke-width="10"/></g>
+ <g class="wall"><path d="M30 82H170V196H30Z" fill="#ff9d2e"/><path d="M150 84H168V194H150Z" fill="#e07f17" stroke="none"/>
+ <path d="M22 88C20 40 52 12 100 12C148 12 180 40 178 88Z" fill="#ff4d3d"/><path d="M100 12C130 24 138 56 136 88H178C180 40 148 12 100 12Z" fill="#d6332e"/><path d="M100 12C70 24 64 56 64 88" fill="none"/><circle cx="100" cy="11" r="7" fill="#fff"/>
+ <path d="M178 84H22C8 84 -8 92 -10 102C30 98 60 102 178 100Z" fill="#fff"/></g>
+ <g data-face></g></g>
+ <g class="cam" stroke="#2b2350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M164 178V194M180 178V194" stroke="#f2b98c" stroke-width="8"/><path d="M166 197H154M178 197H190" stroke-width="8"/>
+ <path class="hand" d="M188 146L206 122" stroke="#f2b98c" stroke-width="9"/><path d="M156 146L146 166" stroke="#f2b98c" stroke-width="9"/>
+ <path d="M156 138H188L190 172H154Z" fill="#ff9d2e"/><path d="M154 168H190V184H175L172 178L169 184H154Z" fill="#6b3fa0"/>
+ <circle cx="172" cy="110" r="31" fill="#f2b98c"/><path d="M141 104Q142 72 172 72Q202 72 203 104Z" fill="#ff4d3d"/><path d="M203 104H128" stroke-width="12"/><path d="M201 104H130" stroke="#fff" stroke-width="5"/>
+ <circle cx="160" cy="117" r="2.5"/><circle cx="182" cy="117" r="2.5"/><path d="M159 126H183Q180 137 171 137Q162 137 159 126Z" fill="#a3223a" stroke-width="3"/></g></svg></span>
+<span class="track"></span>
+<span class="knob"><i class="disc"></i><i class="puff"></i>
+<svg class="boy" viewBox="0 0 100 122"><g stroke="#2b2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <g class="leg"><path d="M43 98V114" stroke="#f6c39a" stroke-width="7"/><path d="M46 117H34" stroke-width="8"/></g>
+ <g class="leg r"><path d="M57 98V114" stroke="#f6c39a" stroke-width="7"/><path d="M54 117H66" stroke-width="8"/></g>
+ <path class="arm" d="M34 76L24 92" stroke="#f6c39a" stroke-width="7"/><path class="arm" d="M66 76L76 92" stroke="#f6c39a" stroke-width="7"/>
+ <path d="M36 90H64L66 104H52L50 98L48 104H34Z" fill="#2f62d9"/><path d="M36 68H64L67 92H33Z" fill="#3fbf5f"/><path d="M36 80H64" stroke="#fff" stroke-width="5"/>
+ <circle cx="19" cy="46" r="7" fill="#f6c39a"/><circle cx="81" cy="46" r="7" fill="#f6c39a"/><ellipse cx="50" cy="43" rx="32" ry="30" fill="#f6c39a"/>
+ <path d="M16 42C10 16 28 2 46 6C52 -4 62 0 62 5C82 6 90 24 84 42C78 38 76 32 74 26C68 34 60 32 56 25C50 34 40 34 36 26C30 36 24 36 16 42Z" fill="#7a4522"/><path d="M28 20Q34 12 44 13" fill="none" stroke="#a9693a"/>
+ <g fill="#fff"><circle cx="39" cy="44" r="7"/><circle cx="61" cy="44" r="7"/></g><g fill="#2b2350" stroke="none"><circle cx="40" cy="45" r="3.6"/><circle cx="60" cy="45" r="3.6"/></g>
+ <g fill="#e58b62" stroke="none"><circle cx="28" cy="54" r="4"/><circle cx="72" cy="54" r="4"/></g>
+ <g class="grin"><path d="M37 56H63Q61 70 50 70Q39 70 37 56Z" fill="#a3223a" stroke-width="3"/><path d="M42 57.500H48V62H42ZM54 57.500H59V62H54Z" fill="#fff" stroke="none"/></g>
+ <ellipse class="ooh" cx="50" cy="61" rx="6" ry="8" fill="#a3223a" stroke-width="3"/>
+</g></svg></span>
+</span></button>
+<script>{
+const face=`<g class="win"><rect x="42" y="112" width="32" height="34" rx="4"/><rect x="126" y="112" width="32" height="34" rx="4"/></g>
+<path d="M58 112V146M42 129H74M142 112V146M126 129H158" stroke-width="4"/>
+<path d="M82 194V146Q82 128 100 128Q118 128 118 146V194Z" fill="#2f62d9"/><circle cx="110" cy="164" r="2"/><path d="M74 196H126" stroke-width="9"/>`;
+document.querySelectorAll('[data-face]').forEach(g=>g.innerHTML=face);
+const sw=document.getElementById('sw'),box=document.getElementById('in'),[a,b]=document.querySelectorAll('.side');
+let at=false,mode=-1,timer,ac;
+const show=()=>{box.classList.toggle('on',at);a.classList.toggle('off',at);b.classList.toggle('off',!at);sw.setAttribute('aria-checked',at)};
+const tone=(type,f1,f2,t,d,v)=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)};
+const sound=()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume();tone('sawtooth',120,55,0,.22,.12);at?tone('sine',350,1100,.15,.6,.12):tone('sine',1100,350,.15,.6,.12);tone('triangle',520,780,.85,.15,.2)}catch{}};
+const move=v=>{ // travel to v (true = Cam's)
+ if(v===at)return;at=v;
+ mode=(mode+1)%3;box.classList.remove('go','m0','m1','m2');void box.offsetWidth;
+ box.classList.add('go','m'+mode);show();
+ clearTimeout(timer);timer=setTimeout(()=>box.classList.remove('go'),900);
+};
+// One shared record says where James is; every open phone checks it every few seconds.
+// The part of the link after # is the secret code; without it the page knows nothing.
+// James is see-through whenever we can't be sure the spot is current.
+const PROJECT='https://PROJECT-REF.supabase.co',KEY='PUBLISHABLE-KEY'; // James's own Supabase project
+const API=PROJECT+'/rest/v1/rpc/';
+let code=location.hash.slice(1);
+try{if(code)localStorage.setItem('james-code',code);else code=localStorage.getItem('james-code')||''}catch{}
+const call=async(fn,args)=>{
+ const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:code,...args}),signal:AbortSignal.timeout(8000)});
+ const v=r.ok?await r.json():null;
+ if(v!=='home'&&v!=='cam')throw Error('no answer');
+ return v==='cam';
+};
+let edits=0,sure=false,truth=null,writing=false,want=null,first=true;
+const setSure=v=>{sure=v;box.classList.toggle('unsure',!v)};
+const nope=()=>{box.classList.remove('nope');void box.offsetWidth;box.classList.add('nope')};
+const place=v=>{if(first){first=false;at=v;show()}else move(v)};
+const save=async()=>{
+ if(writing)return;writing=true;
+ while(want!==null){const v=want;want=null;
+  try{truth=await call('james_set',{p_at:v?'cam':'home'})}
+  catch{if(want===null){nope();setSure(false)}}
+ }
+ edits++;writing=false;if(truth!==null)place(truth);
+ if(!sure)check();
+};
+sw.addEventListener('click',()=>{
+ if(!sure){nope();return}
+ want=!at;move(want);sound();save();
+});
+const check=async()=>{
+ if(!code||writing)return;
+ const e=edits;
+ try{const v=await call('james_get');if(writing||e!==edits)return;truth=v;setSure(true);place(v)}
+ catch{if(!writing&&e===edits)setSure(false)}
+};
+const loop=async()=>{if(!document.hidden)await check();setTimeout(loop,3000)};
+addEventListener('offline',()=>setSure(false));
+addEventListener('online',check);
+addEventListener('hashchange',()=>location.reload());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setSure(false);else check()});
+show();loop();
+}</script></body></html>
